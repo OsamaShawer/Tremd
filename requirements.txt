@@ -1,0 +1,19 @@
+# ========================================
+# ASDS 6381 Homework 3 - Python Dependencies
+# ========================================
+
+# Data manipulation
+pandas>=2.0.0
+
+# Numerical operations
+numpy>=1.24.0
+
+# Statistical models
+statsmodels>=0.14.0
+
+# Excel file writing
+openpyxl>=3.1.0
+
+# Optional: For better Excel formatting
+# xlsxwriter>=3.1.0
+

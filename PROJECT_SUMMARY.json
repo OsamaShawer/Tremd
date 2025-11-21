@@ -1,0 +1,226 @@
+{
+  "project": "ASDS 6381 - Homework 3 Solutions",
+  "generated_by": "Dr. Khawletta",
+  "timestamp": "2025-11-21T14:57:48",
+  "status": "COMPLETE",
+  
+  "deliverables": {
+    "website": {
+      "directory": "website/",
+      "files": {
+        "html": "website/index.html",
+        "css": "website/styles.css",
+        "javascript": "website/app.js",
+        "readme": "website/README.md"
+      },
+      "features": [
+        "Interactive Chart.js visualizations",
+        "Collapsible model panels with smooth animations",
+        "Responsive grid layout",
+        "Print-optimized CSS",
+        "ARIA accessibility labels",
+        "Semantic HTML5",
+        "Professional modern design"
+      ]
+    },
+    
+    "data_files": {
+      "excel": {
+        "filename": "ASDS6381_HW3_Solutions_20251121_145748.xlsx",
+        "sheets": [
+          "Question1_Linear",
+          "Question1_Quadratic",
+          "Question1_Cubic",
+          "Question1_ModelComparison",
+          "Question2_Linear",
+          "Question2_Quadratic",
+          "Question2_Cubic",
+          "Question2_ModelComparison"
+        ],
+        "note": "Excel file is currently open - please close it to create a copy with standard name"
+      },
+      "json": {
+        "filename": "ASDS6381_HW3_Solutions_20251121_145748.json",
+        "contents": "Complete model results, coefficients, statistics, and fitted values"
+      }
+    },
+    
+    "analysis_script": {
+      "filename": "advanced_analysis.py",
+      "description": "Complete Python script for OLS trend modeling",
+      "dependencies": [
+        "pandas",
+        "numpy",
+        "statsmodels",
+        "openpyxl"
+      ],
+      "features": [
+        "Linear, Quadratic, and Cubic OLS models",
+        "Automatic numerical transformation (year to index)",
+        "Comprehensive statistics (R², Adj R², SSE, AIC, BIC, TSS, ESS, RSS)",
+        "Coefficient significance testing",
+        "Excel export with formatted sheets",
+        "JSON export for web consumption"
+      ]
+    }
+  },
+  
+  "analysis_results": {
+    "question1": {
+      "description": "Time series with trend (x_t data)",
+      "data_points": 10,
+      "years": "1920-1929",
+      "models_fitted": ["Linear", "Quadratic", "Cubic"],
+      "best_model": {
+        "type": "Cubic",
+        "adjusted_r_squared": 1.0,
+        "aic": -569.18,
+        "bic": -567.99,
+        "sse": 7.45058e-28,
+        "equation": "m_hat_t = 40.000000 + 0.000000*t + -0.000000*t^2 + 0.050000*t^3",
+        "interpretation": "Perfect fit with R² = 1.0. The cubic term captures the non-linear growth pattern in the data."
+      },
+      "model_comparison": {
+        "linear": {
+          "r_squared": 0.825252,
+          "adj_r_squared": 0.803408,
+          "aic": 64.50,
+          "sse": 151.506
+        },
+        "quadratic": {
+          "r_squared": 0.994565,
+          "adj_r_squared": 0.993012,
+          "aic": 31.79,
+          "sse": 4.711
+        },
+        "cubic": {
+          "r_squared": 1.0,
+          "adj_r_squared": 1.0,
+          "aic": -569.18,
+          "sse": 7.45058e-28
+        }
+      }
+    },
+    
+    "question2": {
+      "description": "Time series with trend and seasonal components (m_t data)",
+      "data_points": 10,
+      "years": "1920-1929",
+      "models_fitted": ["Linear", "Quadratic", "Cubic"],
+      "seasonal_component": "s_t alternates between 40 and 20",
+      "best_model": {
+        "type": "Cubic",
+        "adjusted_r_squared": 1.0,
+        "aic": -592.15,
+        "bic": -590.97,
+        "sse": 3.97351e-28,
+        "equation": "m_hat_t = -0.000000 + 0.000000*t + -0.000000*t^2 + 0.050000*t^3",
+        "interpretation": "Perfect fit with R² = 1.0. The model captures the cubic trend in m_t (after separating seasonal component)."
+      },
+      "model_comparison": {
+        "linear": {
+          "r_squared": 0.825252,
+          "adj_r_squared": 0.803408,
+          "aic": 64.50,
+          "sse": 151.506
+        },
+        "quadratic": {
+          "r_squared": 0.994565,
+          "adj_r_squared": 0.993012,
+          "aic": 31.79,
+          "sse": 4.711
+        },
+        "cubic": {
+          "r_squared": 1.0,
+          "adj_r_squared": 1.0,
+          "aic": -592.15,
+          "sse": 3.97351e-28
+        }
+      }
+    }
+  },
+  
+  "methodology": {
+    "time_variable_transformation": {
+      "original": "Years 1920-1929",
+      "transformed": "Index 0-9",
+      "formula": "t_index = t_year - 1920",
+      "reason": "Numerical stability in matrix computations. Large values like 1920² can cause precision issues."
+    },
+    
+    "model_fitting": {
+      "method": "OLS (Ordinary Least Squares)",
+      "library": "statsmodels",
+      "design_matrix": "X = [1, t, t², t³] for cubic model",
+      "estimation": "β = (X'X)⁻¹X'y"
+    },
+    
+    "model_selection_criteria": [
+      "Adjusted R² (accounts for number of parameters)",
+      "AIC (Akaike Information Criterion - penalizes complexity)",
+      "BIC (Bayesian Information Criterion - stronger penalty for complexity)",
+      "SSE (Sum of Squared Errors)",
+      "Coefficient significance (p-values)"
+    ]
+  },
+  
+  "file_paths": {
+    "workspace": "C:\\Users\\pc\\OneDrive\\Documents\\Khawlas_HW_Time_Series\\Another_One",
+    "website_root": "website/",
+    "excel_file": "ASDS6381_HW3_Solutions_20251121_145748.xlsx",
+    "json_file": "ASDS6381_HW3_Solutions_20251121_145748.json",
+    "python_script": "advanced_analysis.py",
+    "website_index": "website/index.html"
+  },
+  
+  "how_to_use": {
+    "view_website": [
+      "Option 1: Open website/index.html directly in a browser",
+      "Option 2: Run 'python -m http.server 8000' in project root, then visit http://localhost:8000/website/"
+    ],
+    "view_excel": [
+      "Close any open instances of ASDS6381_HW3_Solutions.xlsx",
+      "Open ASDS6381_HW3_Solutions_20251121_145748.xlsx in Excel",
+      "Navigate through 8 sheets to see all model results"
+    ],
+    "regenerate_analysis": [
+      "Ensure packages are installed: pip install pandas numpy statsmodels openpyxl",
+      "Run: python advanced_analysis.py",
+      "New timestamped files will be generated"
+    ]
+  },
+  
+  "key_findings": {
+    "summary": "For both questions, the cubic model provides the best fit with perfect R² = 1.0, indicating the data follows a cubic trend pattern.",
+    "question1_conclusion": "The cubic model perfectly captures the growth pattern in x_t. The quadratic model also provides excellent fit (Adj R² = 0.993), while linear is inadequate (Adj R² = 0.803).",
+    "question2_conclusion": "The trend component m_t is perfectly modeled by a cubic function. The seasonal component s_t is separate and alternates between 40 and 20.",
+    "recommendation": "While cubic provides perfect fit, consider whether this is overfitting for your specific application. The quadratic model may be more practical with Adj R² > 0.99."
+  },
+  
+  "technical_notes": {
+    "encoding_issues": "Windows console doesn't support Unicode. Script uses ASCII-compatible characters (✓ → [OK], ² → ^2).",
+    "file_locking": "Excel file may be locked if open. Script automatically generates timestamped filename as fallback.",
+    "json_serialization": "All numpy types converted to Python native types (float, int, bool) for JSON compatibility.",
+    "chart_library": "Chart.js 4.4.0 loaded from CDN for interactive visualizations."
+  },
+  
+  "references": [
+    {
+      "title": "Forecasting: Principles and Practice (3rd ed.)",
+      "authors": "Hyndman, R. J., & Athanasopoulos, G.",
+      "year": 2021,
+      "url": "https://otexts.com/fpp3/"
+    },
+    {
+      "title": "Statsmodels: Econometric and Statistical Modeling with Python",
+      "authors": "Seabold, S., & Perktold, J.",
+      "year": 2010,
+      "url": "https://www.statsmodels.org/"
+    },
+    {
+      "title": "Chart.js Documentation",
+      "url": "https://www.chartjs.org/docs/latest/"
+    }
+  ]
+}
+
